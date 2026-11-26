@@ -24,15 +24,15 @@
     body.now-playing-expanded{overflow:hidden}
     .player.expanded{z-index:200;inset:0;height:100dvh;min-height:0;max-width:none;overflow:hidden;padding:calc(env(safe-area-inset-top) + 58px) 22px calc(env(safe-area-inset-bottom) + 18px);background:#0d0d0e;border:0;box-shadow:none;backdrop-filter:none;display:grid;grid-template-rows:minmax(0,1fr) 36px 24px 92px;align-items:stretch}
     .player.expanded .now-playing-close{display:grid}
-    .player.expanded .now-row{width:min(520px,100%);height:100%;min-height:0;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 92px 56px;align-items:center;justify-items:stretch;gap:0;cursor:default;position:relative}
+    .player.expanded .now-row{width:min(520px,100%);height:100%;min-height:0;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 92px 92px;align-items:center;justify-items:stretch;gap:0;cursor:default;position:relative}
     .player.expanded .now-artwork-wrap{width:min(82vw,42dvh,340px);height:min(82vw,42dvh,340px);flex:none;margin:0;align-self:center;justify-self:auto;position:relative;left:50%;transform:translateX(-50%);border-radius:18px;box-shadow:0 18px 46px rgba(0,0,0,.34)}
     .player.expanded .now-copy{width:100%;height:92px;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
     .player.expanded .now-title{width:100%;max-height:none;font-size:clamp(22px,6vw,29px);line-height:1.18;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
     .player.expanded .now-title::before{font-size:11px;margin-bottom:5px}
     .player.expanded .now-status{width:100%;margin-top:6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .player.expanded .player-options{height:56px;display:flex;align-items:center;justify-content:center;justify-self:center;gap:12px}
-    .player.expanded .speed-control{min-height:42px;align-items:center}
-    .player.expanded .speed-btn{min-width:52px;min-height:38px;padding:8px 12px;font-size:13px}
+    .player.expanded .player-options{height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-self:center;gap:6px}
+    .player.expanded .speed-control{display:flex;min-height:42px;align-items:center;border-radius:999px;max-width:100%}
+    .player.expanded .speed-btn{min-width:48px;min-height:38px;padding:8px 10px;font-size:13px}
     .player.expanded .repeat-btn{min-width:92px;min-height:42px;padding:8px 14px;font-size:13px}
     .player.expanded .seek-wrap,.player.expanded .controls{width:min(520px,100%)}
     .player.expanded .seek-wrap{margin:0 auto;align-self:center}
@@ -49,7 +49,7 @@
     .player.expanded .play-btn[data-state="play"]::before{border-top-width:11px;border-bottom-width:11px;border-left-width:18px}
     .player.expanded .play-btn[data-state="pause"]::before,.player.expanded .play-btn[data-state="pause"]::after{width:5px;height:24px}
     .player.expanded .play-btn[data-state="pause"]::before{left:calc(50% - 8px)}.player.expanded .play-btn[data-state="pause"]::after{right:calc(50% - 8px)}
-    @media(max-height:680px){.player.expanded{padding-top:calc(env(safe-area-inset-top) + 50px);grid-template-rows:minmax(0,1fr) 32px 22px 80px}.player.expanded .now-row{grid-template-rows:minmax(0,1fr) 78px 50px}.player.expanded .now-artwork-wrap{width:min(68vw,34dvh,270px);height:min(68vw,34dvh,270px)}.player.expanded .now-copy{height:78px}.player.expanded .player-options{height:50px}.player.expanded .controls{height:80px}.player.expanded .control-btn{width:66px;height:66px}.player.expanded .play-btn{width:76px;height:76px}}
+    @media(max-height:680px){.player.expanded{padding-top:calc(env(safe-area-inset-top) + 50px);grid-template-rows:minmax(0,1fr) 32px 22px 80px}.player.expanded .now-row{grid-template-rows:minmax(0,1fr) 78px 92px}.player.expanded .now-artwork-wrap{width:min(68vw,34dvh,270px);height:min(68vw,34dvh,270px)}.player.expanded .now-copy{height:78px}.player.expanded .player-options{height:92px}.player.expanded .controls{height:80px}.player.expanded .control-btn{width:66px;height:66px}.player.expanded .play-btn{width:76px;height:76px}}
   `;
   document.head.appendChild(style);
 

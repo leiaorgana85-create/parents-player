@@ -7,13 +7,14 @@
   const DB_VERSION = 1;
   const SETTINGS_KEY = 'parentsPlayerSettings';
   const SPEED_KEY = 'parentsPlayerPlaybackSpeed';
+  const SPEEDS = [1, 2, 2.5, 3];
   const POSITION_KEY = 'parentsPlayerPositions';
   const REPEAT_KEY = 'parentsPlayerRepeatMode';
   const SUPPORTED_MIMES = new Set(['audio/mpeg', 'audio/mp4', 'audio/x-m4a', 'audio/aac', 'audio/flac', 'audio/x-flac', 'audio/wav', 'audio/x-wav']);
 
   const els = Object.fromEntries([
     'syncBtn','settingsBtn','statusTitle','statusDetail','trackCount','trackList','emptyState','player','nowTitle','nowStatus',
-    'speed1Btn','speed2Btn','repeatBtn','seek','timeCurrent','timeTotal','prevBtn','backBtn','playBtn','forwardBtn','nextBtn','audio',
+    'speed1Btn','speed2Btn','speed25Btn','speed3Btn','repeatBtn','seek','timeCurrent','timeTotal','prevBtn','backBtn','playBtn','forwardBtn','nextBtn','audio',
     'settingsDialog','settingsForm','apiKeyInput','folderIdInput','offlineStats','storageEstimate','driveStorageStatus',
     'deleteOfflineBtn','factoryResetBtn','storageResult','saveSettingsBtn'
   ].map(id => [id, document.getElementById(id)]));
@@ -27,7 +28,7 @@
   let operationBusy = false;
   let playbackGeneration = 0;
   let settings = loadSettings();
-  let playbackSpeed = Number(localStorage.getItem(SPEED_KEY) || '1') === 2 ? 2 : 1;
+  let playbackSpeed = normalizeSpeed(localStorage.getItem(SPEED_KEY));
   let repeatMode = normalizeRepeat(localStorage.getItem(REPEAT_KEY) || 'all');
 
   function normalizeRepeat(value) {
@@ -508,12 +509,20 @@
     }
   }
 
+  function normalizeSpeed(speed) {
+    const rate = Number(speed);
+    return SPEEDS.includes(rate) ? rate : 1;
+  }
+
   function setSpeed(speed) {
-    playbackSpeed = speed === 2 ? 2 : 1;
+    playbackSpeed = normalizeSpeed(speed);
     localStorage.setItem(SPEED_KEY, String(playbackSpeed));
+    els.audio.defaultPlaybackRate = playbackSpeed;
     els.audio.playbackRate = playbackSpeed;
-    els.speed1Btn.classList.toggle('active', playbackSpeed === 1);
-    els.speed2Btn.classList.toggle('active', playbackSpeed === 2);
+    for (const [button, rate] of [[els.speed1Btn, 1], [els.speed2Btn, 2], [els.speed25Btn, 2.5], [els.speed3Btn, 3]]) {
+      button?.classList.toggle('active', playbackSpeed === rate);
+      button?.setAttribute('aria-pressed', String(playbackSpeed === rate));
+    }
     updateNowStatus();
     updateMediaPosition();
   }
@@ -719,6 +728,8 @@
   els.settingsBtn.addEventListener('click', openSettings);
   els.speed1Btn.addEventListener('click', () => setSpeed(1));
   els.speed2Btn.addEventListener('click', () => setSpeed(2));
+  els.speed25Btn?.addEventListener('click', () => setSpeed(2.5));
+  els.speed3Btn?.addEventListener('click', () => setSpeed(3));
   els.repeatBtn.addEventListener('click', cycleRepeat);
   els.prevBtn.addEventListener('click', playPrev);
   els.nextBtn.addEventListener('click', () => playNext(false));
